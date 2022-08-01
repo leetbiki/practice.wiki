@@ -15,3 +15,8 @@ docker kafka commands:
 
 ## Delete kafka topic
 `sudo docker exec -i <container_id> kafka-topics --bootstrap-server :9092 --delete --topic <topic>`
+
+## List all kafka consumer groups
+`sudo docker exec -it <container_id> kafka-consumer-groups --bootstrap-server :9092 --list`
+
+
