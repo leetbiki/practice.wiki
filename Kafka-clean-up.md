@@ -12,6 +12,7 @@ Copy the property rentention.ms=<TIME> from the o/p, this should be used at end 
 ## Above command will take a while to expire all messages, so to verify all messages are expired on topic, run below commands to check o/p is same for these commands
 
 `sudo docker exec -i <container_id> kafka-run-class kafka.tools.GetOffsetShell --broker-list localhost:9092 --topic <topic> --time -1`
+
 `sudo docker exec -i <container_id> kafka-run-class kafka.tools.GetOffsetShell --broker-list localhost:9092 --topic <topic> --time -2`
 
 ## Revert to original retention.ms
