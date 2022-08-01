@@ -1,4 +1,4 @@
-## To clean up/expire messages on kafka topic 
+To clean up/expire messages on kafka topic 
 
 
 ## Save the topic retention.ms 
