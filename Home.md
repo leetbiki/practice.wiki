@@ -19,6 +19,9 @@ docker kafka commands:
 ## List all kafka consumer groups
 `sudo docker exec -it <container_id> kafka-consumer-groups --bootstrap-server :9092 --list`
 
+## To check status of a consumer group
+`sudo docker exec -it <container_id> kafka-consumer-groups --bootstrap-server :9092 --group <group_id> --describe`
+
 ## List all messages from a topic from beginning
 `sudo docker exec -it <container_id> kafka-console-consumer --bootstrap-server :9092 --topic <topic> --from-beginning --property print.key=true --property print.value=true`
 
