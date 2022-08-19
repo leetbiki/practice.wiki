@@ -22,7 +22,8 @@ docker kafka commands:
 ## List all messages from a topic from beginning
 `sudo docker exec -it <container_id> kafka-console-consumer --bootstrap-server :9092 --topic <topic> --from-beginning --property print.key=true --property print.value=true`
 
-Above works fine for String based key/values, for custom object, you will need proper deserializers
+Above works fine for String based key/values, for custom object, you will need proper deserialisers. Example:
+`sudo docker exec -it <container_id> kafka-console-consumer --bootstrap-server :9092 --topic <topic> --from-beginning --property print.key=true --property print.value=true --key-deserializer org.apache.kafka.common.serilization.StringDeserializer --value-deserializer org.apache.kafka.common.serilization.StringDeserializer`
 
 
 ## To check number of active messages per partition in topic
@@ -30,6 +31,25 @@ Above works fine for String based key/values, for custom object, you will need p
 
 To get sum,
 `sudo docker exec -it <container_id> kafka-console-consumer --bootstrap-server :9092 --topic <topic> | awk -F':' '{sum+=$3;} END{print sum;}'`
+
+
+## Reset offset scenarios
+Consider the following as reset-offset scenarios for input topics:
+
+by-duration
+from-file
+shift-by
+to-datetime
+to-earliest
+to-latest
+to-offset
+
+Example:
+`sudo docker exec -it <container_id> kafka-consumer-groups --bootstrap-server :9092 --topic <topic> --group <group_id> --reset-offsets --to-latest --all-topics --execute`
+
+
+
+
 
 
 
